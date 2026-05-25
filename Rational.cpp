@@ -184,15 +184,11 @@ bool Rational::operator !=(const Rational& r) const
 
 bool Rational::operator <(const Rational& r) const
 {
-    if (numer > LLONG_MAX / r.denom || r.numer > LLONG_MAX / denom)
-        throw overflow_error("Overflow in operator <");
     return numer * r.denom < r.numer * denom;
 }
 
 bool Rational::operator >(const Rational& r) const
 {
-    if (numer > LLONG_MAX / r.denom || r.numer > LLONG_MAX / denom)
-        throw overflow_error("Overflow in operator >");
     return numer * r.denom > r.numer * denom;
 }
 
@@ -209,8 +205,6 @@ Rational::operator double() const
 istream& operator >>(istream& in, Rational& r)
 {
     in >> r.numer >> r.denom;
-    if (r.denom == 0)
-        throw invalid_argument("Denominator cannot be zero");
     r.simplify();
     return in;
 }
